@@ -44,3 +44,8 @@ public class RouterConfigurationSource : AbstractRouterConfigurationSource
     }
 }
 ```
+Step 3: Update the host
+```
+container.RegisterRouter(new IRouterConfigurationSource[] { new RouterConfigurationSource() });
+container.Register<IMessageHandler, MessageHandler>(typeof(MessageHandler).FullName, new PerContainerLifetime());
+```
