@@ -46,14 +46,12 @@ public class RouterConfigurationSource : AbstractRouterConfigurationSource
 ```
 Step 3: Update the host
 ```
-            var container = new ServiceContainer();
-            container.RegisterRouter(new IRouterConfigurationSource[] { new RouterConfigurationSource() });
-            container.RegisterFrom<ServiceLocatorCompositionRoot>();
-            container.RegisterAzureServiceBusRouter();
-
-            container.Register<IMessageHandler, MessageHandler>(typeof(MessageHandler).FullName, new PerContainerLifetime());
-
-            var host = container.GetInstance<IHost>();
-            host.Configuration.UsingAzureServiceBus();
-            host.Run();  
+var container = new ServiceContainer();
+container.RegisterRouter(new IRouterConfigurationSource[] { new RouterConfigurationSource() });
+container.RegisterFrom<ServiceLocatorCompositionRoot>();
+container.RegisterAzureServiceBusRouter();
+container.Register<IMessageHandler, MessageHandler>(typeof(MessageHandler).FullName, new PerContainerLifetime());
+var host = container.GetInstance<IHost>();
+host.Configuration.UsingAzureServiceBus();
+host.Run();  
 ```
