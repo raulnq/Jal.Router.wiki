@@ -29,7 +29,7 @@ public class MessageHandler : IMessageHandler
     }
 }
 ```
-Step 2: Setup the listener
+Step 2: Setup the listener (queue)
 ```
 public class RouterConfigurationSource : AbstractRouterConfigurationSource
 {
