@@ -1,4 +1,4 @@
-# Run the host (LightInject and Azure Sevice Bus)
+# Host (LightInject and Azure Sevice Bus)
 ```
     var container = new ServiceContainer();
     container.RegisterRouter(new IRouterConfigurationSource[] {});
