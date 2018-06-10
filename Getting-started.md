@@ -1,14 +1,5 @@
 # Host (LightInject and Azure Service Bus)
-```
-    var container = new ServiceContainer();
-    container.RegisterRouter(new IRouterConfigurationSource[] {});
-    container.RegisterFrom<ServiceLocatorCompositionRoot>();
-    container.RegisterAzureServiceBusRouter();
-    var host = container.GetInstance<IHost>();
-    host.Configuration.UsingAzureServiceBus();
-    host.Run();
-```
-# Listen
+
 Step 1: Create the message and the message handler class
 ```
 public class Message
@@ -44,7 +35,7 @@ public class RouterConfigurationSource : AbstractRouterConfigurationSource
     }
 }
 ```
-Step 3: Update the host
+Step 3: Setup the host
 ```
 var container = new ServiceContainer();
 container.RegisterRouter(new IRouterConfigurationSource[] { new RouterConfigurationSource() });
@@ -53,5 +44,5 @@ container.RegisterAzureServiceBusRouter();
 container.Register<IMessageHandler, MessageHandler>(typeof(MessageHandler).FullName, new PerContainerLifetime());
 var host = container.GetInstance<IHost>();
 host.Configuration.UsingAzureServiceBus();
-host.Run();  
+host.RunAndBlock();  
 ```
