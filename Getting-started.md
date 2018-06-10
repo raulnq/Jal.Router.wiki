@@ -30,7 +30,7 @@ public class RouterConfigurationSource : AbstractRouterConfigurationSource
     public RouterConfigurationSource()
     {
 	RegisterHandler<IMessageHandler>("handler")
-	.ToListenPointToPointChannel<AppSettingValueSettingFinder>("queuename", x => "servicebusendpoint")
+        .ToListenPointToPointChannel("queue","servicebusconnectionstring")
 	.ForMessage<Message>().Using<MessageHandler>(x =>
 	{
 		x.With((request, handler) => handler.Handle(request));
