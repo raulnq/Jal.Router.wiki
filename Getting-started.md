@@ -2,6 +2,7 @@
 Create a console app and install these packages
 * [Jal.Router](https://www.nuget.org/packages/Jal.Router/)
 * [Jal.Router.AzureServiceBus](https://www.nuget.org/packages/Jal.Router.AzureServiceBus/)
+
 Create the message and the message handler class
 ```
 public class Message
