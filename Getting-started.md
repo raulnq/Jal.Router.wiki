@@ -1,5 +1,5 @@
 # Using Azure Service Bus
-Create a console app and install these packages
+Create a console app and install
 * [Jal.Router](https://www.nuget.org/packages/Jal.Router/)
 * [Jal.Router.AzureServiceBus](https://www.nuget.org/packages/Jal.Router.AzureServiceBus/)
 
@@ -39,7 +39,7 @@ public class RouterConfigurationSource : AbstractRouterConfigurationSource
 }
 ```
 # Using LightInject as IoC container
-Install these packages
+Install
 * [Jal.Router.LightInject.Installer](https://www.nuget.org/packages/Jal.Router.LightInject.Installer/)
 * [Jal.Router.AzureServiceBus.LightInject.Installer](https://www.nuget.org/packages/Jal.Router.AzureServiceBus.LightInject.Installer/)
 * [Jal.Locator.LightInject](https://www.nuget.org/packages/Jal.Locator.LightInject/)
