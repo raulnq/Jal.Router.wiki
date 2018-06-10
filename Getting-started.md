@@ -1,11 +1,7 @@
-# Host (LightInject and Azure Service Bus)
+# Using Azure Service Bus
 Create a console app and install these packages
 * [Jal.Router](https://www.nuget.org/packages/Jal.Router/)
-* [Jal.Router.LightInject.Installer](https://www.nuget.org/packages/Jal.Router.LightInject.Installer/)
 * [Jal.Router.AzureServiceBus](https://www.nuget.org/packages/Jal.Router.AzureServiceBus/)
-* [Jal.Router.AzureServiceBus.LightInject.Installer](https://www.nuget.org/packages/Jal.Router.AzureServiceBus.LightInject.Installer/)
-* [Jal.Locator.LightInject](https://www.nuget.org/packages/Jal.Locator.LightInject/)
-
 Create the message and the message handler class
 ```
 public class Message
@@ -41,7 +37,12 @@ public class RouterConfigurationSource : AbstractRouterConfigurationSource
     }
 }
 ```
-Setup the host
+# Using LightInject
+Install these packages
+* [Jal.Router.LightInject.Installer](https://www.nuget.org/packages/Jal.Router.LightInject.Installer/)
+* [Jal.Router.AzureServiceBus.LightInject.Installer](https://www.nuget.org/packages/Jal.Router.AzureServiceBus.LightInject.Installer/)
+* [Jal.Locator.LightInject](https://www.nuget.org/packages/Jal.Locator.LightInject/)
+Setup the host 
 ```
 var container = new ServiceContainer();
 container.RegisterRouter(new IRouterConfigurationSource[] { new RouterConfigurationSource() });
