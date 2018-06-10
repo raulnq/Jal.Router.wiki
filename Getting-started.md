@@ -38,11 +38,12 @@ public class RouterConfigurationSource : AbstractRouterConfigurationSource
     }
 }
 ```
-# Using LightInject
+# Using LightInject as IoC container
 Install these packages
 * [Jal.Router.LightInject.Installer](https://www.nuget.org/packages/Jal.Router.LightInject.Installer/)
 * [Jal.Router.AzureServiceBus.LightInject.Installer](https://www.nuget.org/packages/Jal.Router.AzureServiceBus.LightInject.Installer/)
 * [Jal.Locator.LightInject](https://www.nuget.org/packages/Jal.Locator.LightInject/)
+
 Setup the host 
 ```
 var container = new ServiceContainer();
@@ -54,3 +55,5 @@ var host = container.GetInstance<IHost>();
 host.Configuration.UsingAzureServiceBus();
 host.RunAndBlock();  
 ```
+# Using Castle Windsor as IoC container
+Install these packages
