@@ -1,4 +1,9 @@
 # Host (LightInject and Azure Service Bus)
+Create a console app and install these packages
+* [Jal.Router](https://www.nuget.org/packages/Jal.Router/)
+* [Jal.Router.LightInject.Installer](https://www.nuget.org/packages/Jal.Router.LightInject.Installer/)
+* [Jal.Router.AzureServiceBus](https://www.nuget.org/packages/Jal.Router.AzureServiceBus/)
+* [Jal.Router.AzureServiceBus.LightInject.Installer](https://www.nuget.org/packages/Jal.Router.AzureServiceBus.LightInject.Installer/)
 
 Step 1: Create the message and the message handler class
 ```
