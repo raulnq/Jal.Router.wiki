@@ -44,7 +44,7 @@ Install these packages
 * [Jal.Router.AzureServiceBus.LightInject.Installer](https://www.nuget.org/packages/Jal.Router.AzureServiceBus.LightInject.Installer/)
 * [Jal.Locator.LightInject](https://www.nuget.org/packages/Jal.Locator.LightInject/)
 
-Setup the host 
+Host setup
 ```
 var container = new ServiceContainer();
 container.RegisterRouter(new IRouterConfigurationSource[] { new RouterConfigurationSource() });
@@ -57,3 +57,19 @@ host.RunAndBlock();
 ```
 # Using Castle Windsor as IoC container
 Install these packages
+* [Jal.Router.Installer](https://www.nuget.org/packages/Jal.Router.Installer/)
+* [Jal.Router.AzureServiceBus.Installer](https://www.nuget.org/packages/Jal.Router.AzureServiceBus.Installer/)
+* [Jal.Locator.CastleWindsor](https://www.nuget.org/packages/Jal.Locator.CastleWindsor/)
+
+Host setup
+```
+var container = new WindsorContainer();
+container.Kernel.Resolver.AddSubResolver(new ArrayResolver(container.Kernel));
+container.Install(new RouterInstaller(new IRouterConfigurationSource[] {new RouterConfigurationSourceSample()}));
+container.Install(new AzureServiceBusRouterInstaller());
+container.Register(Component.For(typeof(IMessageHandler)).ImplementedBy(typeof(MessageHandler)).Named(typeof(MessageHandler).FullName).LifestyleSingleton());
+container.Install(new ServiceLocatorInstaller());
+var host = container.Resolve<IHost>();
+host.Configuration.UsingAzureServiceBus();
+host.RunAndBlock();
+```
