@@ -4,8 +4,9 @@ Create a console app and install these packages
 * [Jal.Router.LightInject.Installer](https://www.nuget.org/packages/Jal.Router.LightInject.Installer/)
 * [Jal.Router.AzureServiceBus](https://www.nuget.org/packages/Jal.Router.AzureServiceBus/)
 * [Jal.Router.AzureServiceBus.LightInject.Installer](https://www.nuget.org/packages/Jal.Router.AzureServiceBus.LightInject.Installer/)
+* [Jal.Locator.LightInject](https://www.nuget.org/packages/Jal.Locator.LightInject/)
 
-Step 1: Create the message and the message handler class
+Create the message and the message handler class
 ```
 public class Message
 {
@@ -25,7 +26,7 @@ public class MessageHandler : IMessageHandler
     }
 }
 ```
-Step 2: Setup the listener (queue)
+Setup the queue listener 
 ```
 public class RouterConfigurationSource : AbstractRouterConfigurationSource
 {
@@ -40,7 +41,7 @@ public class RouterConfigurationSource : AbstractRouterConfigurationSource
     }
 }
 ```
-Step 3: Setup the host
+Setup the host
 ```
 var container = new ServiceContainer();
 container.RegisterRouter(new IRouterConfigurationSource[] { new RouterConfigurationSource() });
